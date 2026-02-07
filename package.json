@@ -1,0 +1,32 @@
+{
+  "name": "world-seafood",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified order system for wholesale seafood (Telegram Mini App + Moysklad)",
+  "scripts": {
+    "dev": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "cd frontend && npm run start",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:start": "cd frontend && npm run start",
+    "backend:install": "cd backend && npm install",
+    "backend:build": "cd backend && npm run build",
+    "backend:start": "cd backend && npm run start",
+    "backend:start:dev": "cd backend && npm run start:dev",
+    "backend:migration:run": "cd backend && npm run migration:run",
+    "backend:test": "cd backend && npm run test",
+    "client-app:install": "cd apps/client-app && npm install",
+    "client-app:dev": "cd apps/client-app && npm run dev",
+    "manager-app:install": "cd apps/manager-app && npm install",
+    "manager-app:dev": "cd apps/manager-app && npm run dev",
+    "manager-app:build": "cd apps/manager-app && npm run build",
+    "client-app:build": "cd apps/client-app && npm run build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
