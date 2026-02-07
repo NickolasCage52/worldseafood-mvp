@@ -2,13 +2,26 @@
 
 Единый фронтенд с разделением на приложения: **клиентская** Mini App (каталог → корзина → заявка) и **менеджерская** (плейсхолдер под следующий этап).
 
-## Запуск
+## Live (GitHub Pages)
+
+**https://nickolascage52.github.io/worldseafood-mvp/**
+
+## Запуск локально
 
 ```bash
 cd frontend && npm i && npm run dev
 ```
 
 Откроется [http://localhost:5173](http://localhost:5173).
+
+## Deploy на GitHub Pages
+
+Автоматический деплой при push в `main` или через ручной запуск workflow:
+
+1. В репозитории: **Settings → Pages** → Source: **GitHub Actions**
+2. Push в `main` или: **Actions → Deploy Frontend to GitHub Pages → Run workflow**
+
+Сборка: `npm run build` в `frontend/`, артефакт — `frontend/dist`. SPA fallback: `404.html` = копия `index.html` для client-side роутинга.
 
 ## Маршруты
 
