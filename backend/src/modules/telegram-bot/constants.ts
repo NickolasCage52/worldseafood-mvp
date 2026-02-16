@@ -1,0 +1,2 @@
+export const BOT_CONFIG = 'BOT_CONFIG';
+export const CATALOG_PROVIDER = 'CATALOG_PROVIDER';

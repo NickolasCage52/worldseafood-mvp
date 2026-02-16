@@ -9,3 +9,5 @@ export * from './order-item.entity';
 export * from './order-status-history.entity';
 export * from './order-comment.entity';
 export * from './audit-log.entity';
+export * from './telegram-bot-session.entity';
+export * from './telegram-bot-order.entity';

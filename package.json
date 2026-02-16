@@ -24,7 +24,9 @@
     "manager-app:build": "cd apps/manager-app && npm run build",
     "client-app:build": "cd apps/client-app && npm run build",
     "docker:up": "docker compose up -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "bot:install": "cd bot && npm install",
+    "bot:start": "cd bot && npm start"
   },
   "engines": {
     "node": ">=18"

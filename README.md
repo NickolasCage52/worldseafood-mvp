@@ -17,7 +17,7 @@
 
 ```bash
 cp .env.example .env
-# Заполните .env: JWT_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_MANAGER_CHAT_ID, при необходимости MOYSKLAD_* и PUBLIC_API_KEY
+# Заполните .env: JWT_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_MANAGER_CHAT_ID (или MANAGER_CHAT_ID), WEBAPP_URL для бота заказов, при необходимости MOYSKLAD_* и PUBLIC_API_KEY
 ```
 
 ### 2. База и очереди
@@ -94,10 +94,13 @@ npm run dev
    - **Menu Button** или **Configure Bot** → укажите URL клиентской Mini App (например `https://your-domain.com/client` или для теста `https://your-ngrok-url.ngrok.io`).
    - Можно создать две кнопки/команды: одна — клиентское приложение, вторая — менеджерское (разные URL).
 3. **Менеджеры:** добавьте пользователей с Telegram ID в таблицу `users` (роль `manager`). Либо реализуйте seed/скрипт, который по списку `telegram_id` создаёт записи в `users`.
-4. **Чат для уведомлений:** создайте группу, добавьте бота, пришлите любое сообщение. Перешлите сообщение боту [@userinfobot](https://t.me/userinfobot) или используйте getUpdates — получите **TELEGRAM_MANAGER_CHAT_ID** (для группы вида `-100xxxxxxxxxx`). Укажите в `.env` как **TELEGRAM_MANAGER_CHAT_ID**.
+4. **Чат для уведомлений:** создайте группу, добавьте бота, пришлите любое сообщение. Перешлите сообщение боту [@userinfobot](https://t.me/userinfobot) или используйте getUpdates — получите **TELEGRAM_MANAGER_CHAT_ID** (для группы вида `-100xxxxxxxxxx`). Укажите в `.env` как **TELEGRAM_MANAGER_CHAT_ID** или **MANAGER_CHAT_ID** (используется и для уведомлений Mini App, и для чат-бота заказов).
 5. (Опционально) Отдельный чат для склада — **TELEGRAM_WAREHOUSE_CHAT_ID**.
+6. **WEBAPP_URL** — URL клиентской Mini App; в чат-боте заказов по нему открывается кнопка «Открыть мини-приложение» (например `https://your-domain.com/client` или ngrok для теста).
 
 После сохранения заявки бэкенд отправит в чат менеджеров карточку заявки и inline-кнопки (В работу / Подтвердить / Уточнить / Отменить). Обработку callback от кнопок можно добавить через Telegraf (webhook или long polling) и вызов API смены статуса.
+
+**Чат-бот заказов:** при запуске backend с заданным `TELEGRAM_BOT_TOKEN` поднимается бот с кнопочным сценарием (каталог → корзина → оформление). Заявки сохраняются в БД и постятся в тот же чат менеджеров (или в лог, если `MANAGER_CHAT_ID` не задан — dry-run). Подробнее: `backend/src/modules/telegram-bot/README.md`.
 
 ---
 
@@ -133,8 +136,12 @@ npm run dev
 | REDIS_HOST, REDIS_PORT, REDIS_PASSWORD | Redis (BullMQ) |
 | JWT_SECRET, JWT_EXPIRES_IN | Сессии Mini App |
 | TELEGRAM_BOT_TOKEN | Токен бота (авторизация Mini App + уведомления) |
-| TELEGRAM_MANAGER_CHAT_ID | Чат для уведомлений о новых заявках |
+| TELEGRAM_MANAGER_CHAT_ID / MANAGER_CHAT_ID | Чат для уведомлений о новых заявках и постов от чат-бота заказов |
 | TELEGRAM_WAREHOUSE_CHAT_ID | (Опционально) Чат склада |
+| WEBAPP_URL | URL Mini App для кнопки в чат-боте заказов |
+| CATALOG_SOURCE, CATALOG_JSON_URL | Каталог бота: `static` (data/catalog.json) или `json_url` |
+| RETAIL_SHOW_PRICES, WHOLESALE_MODE | Цены в боте: розница/опт |
+| ORDER_RATE_LIMIT_SECONDS | Задержка между заявками от одного пользователя (по умолчанию 10) |
 | MOYSKLAD_LOGIN, MOYSKLAD_PASSWORD | МойСклад API |
 | MOYSKLAD_RATE_LIMIT | Лимит запросов/сек (по умолчанию 5) |
 | MOYSKLAD_AGENT_ID, MOYSKLAD_STORE_ID | Контрагент и склад по умолчанию для Потребности |
@@ -151,7 +158,7 @@ npm run dev
 ├── backend/                 # NestJS API
 │   ├── src/
 │   │   ├── database/        # entities, migrations
-│   │   ├── modules/         # auth, users, customers, products, orders, moysklad, notifications, sync, public, audit, webhooks
+│   │   ├── modules/         # auth, users, customers, products, orders, moysklad, notifications, sync, public, audit, webhooks, telegram-bot
 │   │   └── main.ts
 │   └── Dockerfile
 ├── apps/

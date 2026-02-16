@@ -13,6 +13,7 @@ import { SyncModule } from './modules/sync/sync.module';
 import { PublicModule } from './modules/public/public.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { WebhooksModule } from './modules/webhooks/webhooks.module';
+import { TelegramBotModule } from './modules/telegram-bot/telegram-bot.module';
 
 @Module({
   imports: [
@@ -46,6 +47,7 @@ import { WebhooksModule } from './modules/webhooks/webhooks.module';
     PublicModule,
     AuditModule,
     WebhooksModule,
+    TelegramBotModule,
   ],
 })
 export class AppModule {}
